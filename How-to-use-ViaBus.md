@@ -1,6 +1,6 @@
 **0. 在模块的 build.gradle 添加如下依赖**
 ```
-implementation "com.kunminx.viabus:viabus-android:0.2.9"
+implementation "com.kunminx.viabus:viabus-android:0.3.2"
 ```
 
 **1. 定义接口，用于发送请求**。
