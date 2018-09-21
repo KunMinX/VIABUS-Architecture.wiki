@@ -78,6 +78,7 @@ public class NoteListFragment extends Fragment implements IResponse {
 **4. 在模块的管理类中，将 业务 注册成为请求处理者**。
 ```
 public class MainActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         NoteBusiness noteBusiness = new NoteBusiness();
@@ -93,6 +94,7 @@ public class MainActivity extends AppCompatActivity {
 期间可发送进度消息，最后可返回结果数据。业务须继承于 BaseBusiness。
 ```
 public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest {
+
     @Override
     public void queryList() {
         handleRequest((e) -> {
