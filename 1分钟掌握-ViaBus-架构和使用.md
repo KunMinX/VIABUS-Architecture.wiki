@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
         NoteBus.registerRequestHandler(noteBusiness);
         ...
     }
+}
 ```
 
 **5. 在业务中异步处理各种请求**。
@@ -108,4 +109,5 @@ public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest 
         handleRequest((e) -> { ... });
     }
     ...
+}
 ```
