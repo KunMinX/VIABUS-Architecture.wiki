@@ -1,11 +1,11 @@
-**0. Add the following dependencies in module build.gradle**.
+**0. 在模块的 build.gradle 添加如下依赖**
 ```
 implementation "com.kunminx.viabus:viabus-android:0.3.2"
 ```
 
-**Define the interface for sending requests**.
+**1. 定义接口，用于发送请求**。
 
-The interface must be inherited from IRequest, such as:
+接口须继承于 IRequest，如：
 ```
 public interface INoteRequest extends IRequest{
 
@@ -17,9 +17,9 @@ public interface INoteRequest extends IRequest{
 }
 ```
 
-**2. Bus is defined to support access to request interfaces**.
+**2. 定义 bus，用于支持请求接口的访问**。
 
-Bus must be inherited from BaseBus, such as:
+bus 须继承于BaseBus，如：
 ```
 public class NoteBus extends BaseBus {
 
@@ -31,9 +31,9 @@ public class NoteBus extends BaseBus {
 }
 ```
 
-**Register UI as a response recipient**.
+**3. 将 ui 注册成为响应接收者**。
 
-In UI, data requests are sent through bus. And in onResult, the UI logic is processed according to the response code.
+在 ui 中，通过 bus 发送数据请求。并在 onResult 中，依据响应码实现 ui 逻辑的处理。
 ```
 public class NoteListFragment extends Fragment implements IResponse {
 
@@ -75,7 +75,7 @@ public class NoteListFragment extends Fragment implements IResponse {
 
 ```
 
-**4. In the module management class, business is registered as request handler**.
+**4. 在模块的管理类中，将 业务 注册成为请求处理者**。
 ```
 public class MainActivity extends AppCompatActivity {
     @Override
@@ -87,9 +87,9 @@ public class MainActivity extends AppCompatActivity {
     }
 ```
 
-**5. Asynchronously process various requests in business**.
+**5. 在业务中异步处理各种请求**。
 
-The progress message can be sent during the period, and finally the result data can be returned. Business must be inherited from BaseBusiness.
+期间可发送进度消息，最后可返回结果数据。业务须继承于 BaseBusiness。
 ```
 public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest {
     @Override
