@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
         NoteBus.registerRequestHandler(noteBusiness);
         ...
     }
+}
 ```
 
 **5. Asynchronously process various requests in business**.
@@ -108,4 +109,5 @@ public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest 
         handleRequest((e) -> { ... });
     }
     ...
+}
 ```
