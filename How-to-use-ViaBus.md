@@ -3,7 +3,7 @@
 implementation "com.kunminx.viabus:viabus-android:0.3.2"
 ```
 
-**Define the interface for sending requests**.
+**1. Define the interface for sending requests**.
 
 The interface must be inherited from IRequest, such as:
 ```
@@ -31,7 +31,7 @@ public class NoteBus extends BaseBus {
 }
 ```
 
-**Register UI as a response recipient**.
+**3. Register UI as a response recipient**.
 
 In UI, data requests are sent through bus. And in onResult, the UI logic is processed according to the response code.
 ```
