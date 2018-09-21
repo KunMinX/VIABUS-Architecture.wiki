@@ -8,8 +8,11 @@ implementation "com.kunminx.viabus:viabus-android:0.3.2"
 接口须继承于 IRequest，如：
 ```
 public interface INoteRequest extends IRequest{
+
     void queryList();
+
     void insert(NoteBean bean);
+
     ...
 }
 ```
@@ -19,9 +22,11 @@ public interface INoteRequest extends IRequest{
 bus 须继承于BaseBus，如：
 ```
 public class NoteBus extends BaseBus {
+
     public static INoteRequest note() {
         return (INoteRequest) getRequest(INoteRequest.class);
     }
+
     ...
 }
 ```
