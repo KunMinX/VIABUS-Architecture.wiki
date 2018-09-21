@@ -78,6 +78,7 @@ public class NoteListFragment extends Fragment implements IResponse {
 **4. In the module management class, business is registered as request handler**.
 ```
 public class MainActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         NoteBusiness noteBusiness = new NoteBusiness();
@@ -93,6 +94,7 @@ public class MainActivity extends AppCompatActivity {
 The progress message can be sent during the period, and finally the result data can be returned. Business must be inherited from BaseBusiness.
 ```
 public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest {
+
     @Override
     public void queryList() {
         handleRequest((e) -> {
