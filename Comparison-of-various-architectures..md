@@ -2,7 +2,7 @@
 
 Below, I will briefly compare the common MVC, MVP, Clean and AAC architectures.
 
-First, we use two charts to show the class redundancy and functional burden of each structure:
+First, we use a chart to show the class redundancy of each structure:
 
 The requirement is to write three pages, List Fragment, Detail Fragment, Preview Fragment, each with at least three Note services and three User services. Q: how many categories and functional matching of each class should be compiled.
 
