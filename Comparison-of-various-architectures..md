@@ -27,7 +27,7 @@ The requirement is to write three pages, List Fragment, Detail Fragment, Preview
 
 - In addition, MVP's View and Model do not have dependencies, so it can be said to decouple the View and Model code.
 
-But the MVP architecture is also flawed. According to my understanding, the original intention of MVP design is to  **let the world have no hard to replace View and Model** . The assumption behind the original intention is that "the underlying logic is stable, but the upper reaches are frequently replaced." Under the guidance of this assumption,  **only Presenter has the independent will and decision power to control UI logic and business logic, while View and Model are only external tools**.
+But the MVP architecture is also flawed. According to my understanding, the original intention of MVP design is to  **let the world have no hard to replace View and Model** . The assumption behind the original intention is that "the upper logic is stable, but the underlying reaches are frequently replaced." Under the guidance of this assumption,  **only Presenter has the independent will and decision power to control UI logic and business logic, while View and Model are only external tools**.
 
 However, such a hypothesis is not practical at most times. Visualization requirements change frequently, and when it comes to visual interaction, there must be modifications to the UI logic, which means that Views and Presenters are involved in each other, increasing the cost of communication between View and Presenter writers.
 
