@@ -29,7 +29,7 @@
 
 ![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/mvp_flow.png)
 
-为解决 Presenter **职能边界不明确** 的问题，在 Clean 架构中，业务逻辑的职能被转移到领域层，由 Usecase 专职管理。Presenter 则被 ViewModel 取缔，作为代理数据请求，和衔接数据回调的缓冲区。
+为解决 Presenter **职能边界不明确** 的问题，在 Clean 架构中，业务逻辑的职能被转移到领域层，由 Usecase 专职管理。Presenter 则弱化为 ViewModel ，作为代理数据请求，和衔接数据回调的缓冲区。
 
 Clean 架构的特点是 **单向依赖、数据驱动编程**。 `View -> ViewModel -> Usecase -> Model` 。
 
