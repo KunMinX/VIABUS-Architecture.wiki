@@ -1,17 +1,17 @@
 ## 各类架构横向比较
 以下，我将简要的对常见的 MVC、MVP、Clean、AAC 架构做个比较。
 
-首先，用一张表格展示各架构的类冗余和职能负重情况：
+首先，用两张图表展示各架构的类冗余和职能负重情况：
 
 需求是，写三个页面，ListFragment、DetailFragment、PreviewFragment，每个页面至少用到 3个 Note 业务、3个 User 业务。问：上述架构分别需编写多少类、每个类的职能匹配情况。
 
-|架构|涉及类 & 职能负重|类总数 & 职能综述|
+|架构|涉及类|类总数|
 |:--|:--|:--|
-|MVC|Fragment:3个 & 超重，Model:2个 & 较重|5个 & control超重|
-|MVP|Fragment:3个 & 较轻，Presenter:3个 & 超重，Model:3个 & 正常，中间件接口:6个|15个 & presenter超重|
-|Clean|Fragment:3个 & 正常，ViewModel:3个 & 较轻，Usecase:18个 & 冗余，Model:3个 & 正常|27个 & 业务冗余|
-|AAC|Fragment:3个 & 正常，ViewModel:3个 & 超轻，Model:3个 & 超重|9个 & Model超重|
-|ViaBus|Fragment:3个 & 正常，bus:1个，通信接口:2个，Business:2个 & 正常，Model:3个 & 正常|11个 & 均衡|
+|MVC|Fragment:3个，Model:2个|5个|
+|MVP|Fragment:3个，Presenter:3个，Model:3个 & 正常，中间件接口:6个|15个|
+|Clean|Fragment:3个，ViewModel:3个，Usecase:18个，Model:3个|27个|
+|AAC|Fragment:3个，ViewModel:3个，Model:3个|9个|
+|ViaBus|Fragment:3个，bus:1个，通信接口:2个，Business:2个，Model:3个|11个|
 
 ## MVC 架构的缺陷
 - View、Control、Model 相互依赖，造成代码耦合。
@@ -19,10 +19,10 @@
 - 难以维护，没有中间件接口做缓冲，难以替换底层的实现。
 
 ## MVP 架构的特点与缺陷
-- MVP 架构的特点是 `面向接口编程`。在 View、Presenter、Model 之间分别用 `中间件接口` 做衔接，当有新的底层实现时，能够无缝替换。
+- MVP 架构的特点是 面向接口编程。在 View、Presenter、Model 之间分别用 中间件接口 做衔接，当有新的底层实现时，能够无缝替换。
 - 此外，MVP 的 View 和 Model 并不产生依赖，因此可以说是对 View 和 Model 做了代码解耦。
 
-但 MVP 架构也是有缺陷的。按我的理解，MVP 设计的初衷是， **“让天下没有难替换的 View 和 Model”** 。该初衷背后所基于的假设是，“底层逻辑稳定，但上层实现更替频繁”。在这个假设的引导下，使得三者中， **只有 Presenter 具备独立意志和决定权，掌管着 UI 逻辑和业务逻辑，而 View 和 Model 只是外接的工具**。
+但 MVP 架构也是有缺陷的。按我的理解，MVP 设计的初衷是， **让天下没有难替换的 View 和 Model** 。该初衷背后所基于的假设是，“底层逻辑稳定，但上层实现更替频繁” 。在这个假设的引导下，使得三者中， **只有 Presenter 具备独立意志和决定权，掌管着 UI 逻辑和业务逻辑，而 View 和 Model 只是外接的工具**。
 
 然而，这样的假设多数时候并不实际。可视化需求是频繁变化的，在牵涉到视觉交互的时候，必然涉及 UI 逻辑的修改，也就是说，View 和 Presenter 会相互牵连，增加了 View 和 Presenter 编写者的沟通成本。
 
