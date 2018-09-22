@@ -1,7 +1,7 @@
 ## 各类架构横向测评
-以下，我将对常见的 MVC、MVP、Clean、AAC 架构做个比较。
+以下，对常见的 MVC、MVP、Clean、AAC 架构做个比较。
 
-首先，用两张图表来展示各架构的类冗余和职能负重情况：
+首先，用一张图表来展示各架构的类冗余情况：
 
 需求是，写三个页面，ListFragment、DetailFragment、PreviewFragment，每个页面至少用到 3个 Note 业务、3个 User 业务。问：上述架构分别需编写多少类、每个类的职能匹配情况。
 
