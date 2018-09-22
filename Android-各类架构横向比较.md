@@ -8,17 +8,16 @@
 |架构|涉及类|类总数|
 |:--|:--|:--|
 |MVC|Fragment:3个，Model:2个|5个|
-|MVP|Fragment:3个，Presenter:3个，Model:3个 & 正常，中间件接口:6个|15个|
+|MVP|Fragment:3个，Presenter:3个，Model:3个，中间件接口:6个|15个|
 |Clean|Fragment:3个，ViewModel:3个，Usecase:18个，Model:3个|27个|
 |AAC|Fragment:3个，ViewModel:3个，Model:3个|9个|
-|ViaBus|Fragment:3个，bus:1个，通信接口:2个，Business:2个，Model:3个|11个|
 
-## MVC 架构的缺陷
+## MVC 架构的 ... 缺陷 😳
 - View、Control、Model 相互依赖，造成代码耦合。
 - 难以分工，难以将 View、Control、Model 分给不同的人写。
 - 难以维护，没有中间件接口做缓冲，难以替换底层的实现。
 
-## MVP 架构的特点与缺陷
+## MVP 架构的特点与缺陷 🤔
 - MVP 架构的特点是 面向接口编程。在 View、Presenter、Model 之间分别用 中间件接口 做衔接，当有新的底层实现时，能够无缝替换。
 - 此外，MVP 的 View 和 Model 并不产生依赖，因此可以说是对 View 和 Model 做了代码解耦。
 
@@ -26,7 +25,10 @@
 
 然而，这样的假设多数时候并不实际。可视化需求是频繁变化的，在牵涉到视觉交互的时候，必然涉及 UI 逻辑的修改，也就是说，View 和 Presenter 会相互牵连，增加了 View 和 Presenter 编写者的沟通成本。
 
-## Clean 架构的特点与缺陷
+## Clean 架构的特点与缺陷 🙂
+
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/mvp_flow.png)
+
 为解决 Presenter **职能边界不明确** 的问题，在 Clean 架构中，业务逻辑的职能被转移到领域层，由 Usecase 专职管理。Presenter 则被 ViewModel 取缔，作为代理数据请求，和衔接数据回调的缓冲区。
 
 Clean 架构的特点是 **单向依赖、数据驱动编程**。 `View -> ViewModel -> Usecase -> Model` 。
@@ -35,19 +37,22 @@ View 对 ViewModel 的单向依赖，是通过 databinding 特性实现的。Vie
 
 但 Clean 架构也是有缺陷的。 粒度太细 。一个 Usecase 只能处理一类请求。View 请求的数据包含几种类型，就至少需要准备几个 Usecase。Usecase 是依据当前 View 对数据的需求量身定制的，因此 **Usecase 的复用率极低，项目会因此急剧的增加类和重复代码**。
 
-## AAC 架构的特点
+## AAC 架构的特点 😐
 AAC 也是数据驱动编程。只不过它不依赖于 MVVM 特性，而是直接在 View 中写个观察者回调，以接收结果数据并处理 UI 逻辑。
 
 你完全可以将其理解为 B/S 架构：从 Web 前端向 Web 后端发送了数据请求，后端在处理完毕后响应结果数据给前端，前端再依据需求处理 UI 逻辑。等于说， **AAC 将业务完全压到了 Model 层**。
 
-## ViaBus 架构的由来及特点
+## ViaBus 架构的由来及特点 😃
+
 东家目前在用 Clean 架构，为此我决定跳过 AAC，基于对移动端数据交互的理解，编写“消息驱动编程”架构。
 
 由于借助总线来代理数据的请求和响应，因此取名 ViaBus。
 
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_flow.png)
+
 不同于以往的架构，ViaBus 明确界定了什么是 UI，什么是业务。
 
-UI 的作用是视觉交互，为此 ** UI 的职责范围是请求数据和处理 UI 逻辑** 。业务的作用是供应数据，因此 **业务的职责范围是接收请求、处理数据、返回结果数据** 。
+UI 的作用是视觉交互，为此 **UI 的职责范围是请求数据和处理 UI 逻辑** 。业务的作用是供应数据，因此 **业务的职责范围是接收请求、处理数据、返回结果数据** 。
 
 UI 不需要知道数据是怎么来的、通过谁来的，它只需向 bus 发送一个请求，如果有业务注册了 “请求处理者”，那么自然有人来处理。业务也无需知道 UI 在拿到数据后会怎么用，它只需向 bus 回传结果，如果有 UI 注册了“观察响应者”，那么自然有人接收，并依据响应码行事。
 
