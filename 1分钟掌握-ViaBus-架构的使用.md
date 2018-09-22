@@ -52,7 +52,7 @@ public class NoteListFragment extends Fragment implements IResponse {
     @Override 
     public void onResult(Result testResult) {
 
-        String resultCode = (String)testResult.getResultCode();
+        String resultCode = (String) testResult.getResultCode();
 
         switch (resultCode) {
             case NoteResultCode.QUERY_LIST:
