@@ -8,7 +8,7 @@
 |架构|涉及类|类总数|
 |:--|:--|:--|
 |MVC|Fragment:3个，Model:2个|5个|
-|MVP|Fragment:3个，Presenter:3个，Model:3个，中间件接口:6个|15个|
+|MVP|Fragment:3个，Presenter:3个，Model:3个，中间件接口:9个|18个|
 |Clean|Fragment:3个，ViewModel:3个，Usecase:18个，Model:3个|27个|
 |AAC|Fragment:3个，ViewModel:3个，Model:3个|9个|
 
