@@ -3,7 +3,7 @@
 
 首先，用一张图表来展示各架构的类冗余情况：
 
-需求是，写三个页面，ListFragment、DetailFragment、PreviewFragment，每个页面至少用到 3个 Note 业务、3个 User 业务。问：上述架构分别需编写多少类、每个类的职能匹配情况。
+需求是，写三个页面，ListFragment、DetailFragment、PreviewFragment，每个页面至少用到 3个 Note 业务、3个 User 业务。问：上述架构分别需编写多少类？
 
 |架构|涉及类|类总数|
 |:--|:--|:--|
