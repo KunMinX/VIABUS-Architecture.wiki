@@ -31,6 +31,9 @@ public class NoteBus extends BaseBus {
 }
 ```
 
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_ui_business.png)
+
+
 **3. 将 ui 注册成为响应接收者**。
 
 在 ui 中，通过 bus 发送数据请求。并在 onResult 中，依据响应码实现 ui 逻辑的处理。
