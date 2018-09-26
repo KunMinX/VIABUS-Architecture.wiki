@@ -31,6 +31,9 @@ public class NoteBus extends BaseBus {
 }
 ```
 
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_ui_business.png)
+
+
 **3. Register UI as a response recipient**.
 
 In UI, data requests are sent through bus. And in onResult, the UI logic is processed according to the response code.
