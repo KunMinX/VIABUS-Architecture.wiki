@@ -238,7 +238,7 @@ public class NoteListFragment extends BaseFragment {
 
 ## ViaBus 架构的由来及特点 😃
 
-东家目前在用 Clean 架构，为此我决定跳过 AAC，基于对移动端数据交互的理解，编写“消息驱动编程”架构。
+上一轮重构项目在用 Clean 架构，为此我决定跳过 AAC，基于对移动端数据交互的理解，编写“消息驱动编程”架构。
 
 由于借助总线来代理数据的请求和响应，因此取名 ViaBus。
 
