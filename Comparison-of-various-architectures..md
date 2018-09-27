@@ -9,7 +9,7 @@ The requirement is to write three pages, List Fragment, Detail Fragment, Preview
 |Architecture|Related classes|Count of Classes|
 |:--|:--|:--|
 |MVC|Fragment:3, Controller:3, Model:2|8|
-|MVP|Fragment:3, Presenter:3, Model:3, interface contract:1|10|
+|MVP|Fragment:3, Presenter:3, Model:3, interface Contract:1|10|
 |Clean|Fragment:3, ViewModel:3, Usecase:18, Model:3|27|
 |AAC|Fragment:3, ViewModel:3, Model:3|9|
 
