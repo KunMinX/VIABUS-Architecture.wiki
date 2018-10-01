@@ -11,11 +11,11 @@
 |架构|涉及类|类总数|
 |:--|:--|:--|
 |MVC|Fragment:3个，Controller：3个，Model:2个|8个|
-|MVP|Fragment:3个，Presenter:3个，Model:3个|9个|
+|MVP|Fragment:3个，Presenter:3个，Model:3个，Contract:1个|10个|
 |Clean|Fragment:3个，ViewModel:3个，Usecase:18个，Model:3个|27个|
 |AAC|Fragment:3个，ViewModel:3个，Model:3个|9个|
 
-## MVC 架构的缺陷！😳
+## MVC 架构的缺陷
 - View、Controller、Model 相互依赖，造成代码耦合。
 - 难以分工，难以将 View、Controller、Model 分给不同的人写。
 - 难以维护，没有中间件接口做缓冲，难以替换底层的实现。
@@ -55,7 +55,7 @@ public class NoteListFragment extends BaseFragment {
 }
 ```
 
-## MVP 架构的特点与局限 🤔
+## MVP 架构的特点与局限
 - MVP 架构的特点是 面向接口编程。在 View、Presenter、Model 之间分别用 中间件接口 做衔接，当有新的底层实现时，能够无缝替换。
 - 此外，MVP 的 View 和 Model 并不产生依赖，因此可以说是对 View 和 Model 做了代码解耦。
 
@@ -130,7 +130,7 @@ public class NoteListPresenter implements NoteListContract.INoteListPresenter {
 
 长久来看，二者都难以成长。Presenter 编写者容易被各种非本职工作拖累，View 的编写者不会尝试独立自主，例如通过多态等模式将 UI 封装成可适应性的组件，反正 ... 有 Presenter 来各种 if else 嘛。
 
-## Clean 架构的特点和不足 🙂
+## Clean 架构的特点和不足
 
 ![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/mvp_flow.png)
 
@@ -213,7 +213,7 @@ public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValu
 }
 ```
 
-## AAC 架构的特点 😐
+## AAC 架构的特点
 AAC 也是数据驱动编程。只不过它不依赖于 MVVM 特性，而是直接在 View 中写个观察者回调，以接收结果数据并处理 UI 逻辑。
 
 ```
@@ -236,7 +236,7 @@ public class NoteListFragment extends BaseFragment {
 
 你完全可以将其理解为 B/S 架构：从 Web 前端向 Web 后端发送了数据请求，后端在处理完毕后响应结果数据给前端，前端再依据需求处理 UI 逻辑。等于说， **AAC 将业务完全压到了 Model 层**。
 
-## ViaBus 架构的由来及特点 😃
+## ViaBus 架构的由来及特点
 
 上一轮重构项目在用 Clean 架构，为此我决定跳过 AAC，基于对移动端数据交互的理解，编写“消息驱动编程”架构。
 
