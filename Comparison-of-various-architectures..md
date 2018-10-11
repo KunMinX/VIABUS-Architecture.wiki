@@ -13,7 +13,7 @@ The requirement is to write three pages, List Fragment, Detail Fragment, Preview
 |Clean|Fragment:3, ViewModel:3, Usecase:18, Model:3|27|
 |AAC|Fragment:3, ViewModel:3, Model:3|9|
 
-## Defects in MVC architecture ! 😳
+## Defects in MVC architecture 
 
 - View, Control and Model depend on each other, resulting in code coupling.
 
@@ -56,7 +56,7 @@ public class NoteListFragment extends BaseFragment {
 }
 ```
 
-## Characteristics and limitations of MVP architecture 🤔
+## Characteristics and limitations of MVP architecture 
 
 - The MVP architecture is characterized by interface oriented programming. Middleware interfaces are used to connect View, Presenter, Model, and can be replaced seamlessly when there is a new underlying implementation.
 
@@ -135,7 +135,7 @@ However, such a hypothesis is not practical at most times. Visualization require
 
 In the long run, the two are hard to grow. Presenter writers are easily dragged down by various non-native tasks, and View writers don't try to be independent, encapsulating UIs as adaptable components through patterns such as polymorphism, anyway... Presenter comes with all kinds of if else.
 
-## Features and defects of Clean architecture 🙂
+## Features and defects of Clean architecture 
 
 ![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/mvp_flow.png)
 
@@ -219,7 +219,7 @@ public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValu
 }
 ```
 
-## Characteristics of AAC architecture 😐
+## Characteristics of AAC architecture 
 
 AAC is also a data driven programming. Instead of relying on MVVM features, it writes an observer callback directly in the View to receive the resulting data and process UI logic.
 
@@ -243,7 +243,7 @@ public class NoteListFragment extends BaseFragment {
 
 You can completely understand it as a B / S architecture: sending data requests from the Web front end to the Web back end, the back end responds to the result data to the front end after processing, and the front end processes UI logic according to requirements. That is to say, **AAC has completely pressed the business to the Model level**.
 
-## The origin and characteristics of ViaBus architecture 😃
+## The origin and characteristics of ViaBus architecture 
 
 The owner is currently using the Clean architecture, so I decided to skip AAC and write a "message driven programming" architecture based on an understanding of mobile data interaction.
 
