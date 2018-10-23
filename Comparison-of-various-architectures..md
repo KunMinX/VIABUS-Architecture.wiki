@@ -249,7 +249,7 @@ The owner is currently using the Clean architecture, so I decided to skip AAC an
 
 Because of the request and response from the bus to proxy data, it is named ViaBus.
 
-![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_ui_business.png)
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_flow_flow_detail.png)
 
 Unlike previous architectures, ViaBus clearly defines what UI is and what is business.
 
