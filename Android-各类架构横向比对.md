@@ -242,7 +242,7 @@ public class NoteListFragment extends BaseFragment {
 
 由于借助总线来代理数据的请求和响应，因此取名 ViaBus。
 
-![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_ui_business.png)
+![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/viabus_flow_flow_detail.png)
 
 不同于以往的架构，ViaBus 明确界定了什么是 UI，什么是业务。
 
