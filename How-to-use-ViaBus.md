@@ -1,6 +1,6 @@
 **0. Add the following dependencies in module build.gradle**.
 ```
-implementation "com.kunminx.viabus:viabus-android:0.3.6"
+implementation "com.kunminx.viabus:viabus-architecture:0.4.1"
 ```
 
 **1. Define the interface for sending requests**.
