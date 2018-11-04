@@ -21,7 +21,7 @@ The requirement is to write three pages, List Fragment, Detail Fragment, Preview
 
 - It is difficult to maintain, and there is no middleware interface to buffer, so it is difficult to replace the underlying implementation.
 
-```
+```java
 public class NoteListFragment extends BaseFragment {
 
     ...
@@ -62,7 +62,7 @@ public class NoteListFragment extends BaseFragment {
 
 - In addition, MVP's View and Model do not have dependencies, so it can be said to decouple the View and Model code.
 
-```
+```java
 public class NoteListContract {
 
     interface INoteListView {
@@ -96,7 +96,7 @@ public class NoteListContract {
 
 But the MVP architecture has its limitations. According to my understanding, the original intention of MVP design is to  **let the world have no hard to replace View and Model** . The assumption behind the original intention is that "the upper logic is stable, but the underlying reaches are frequently replaced." Under the guidance of this assumption,  **only Presenter has the independent will and decision power to control UI logic and business logic, while View and Model are only external tools**.
 
-```
+```java
 public class NoteListPresenter implements NoteListContract.INoteListPresenter {
 
     private NoteListContract.INoteListModel mDataManager;
@@ -145,7 +145,7 @@ The Clean architecture is characterized by **one-way dependence and data driven 
 
 The one-way dependence of View on ViewModel is achieved through databinding characteristics. The ViewModel is only responsible for proxy data requests, and when the Usecase processes the business returns the result data, the result data is assigned to the observable data binding data, and the View changes depending on the data.
 
-```
+```java
 public class NoteListViewModel {
 
     private ObservableList<NoteBean> mListObservable = new ObservableArrayList<>();
@@ -182,7 +182,7 @@ But the Clean architecture is also flawed. The granularity is too fine. A Usecas
 
 ![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/too_much_usecase.png)
 
-```
+```java
 public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValues, RequestNotesUseCase.ResponseValue> {
 
     private DataManager mDataManager;
@@ -223,7 +223,7 @@ public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValu
 
 AAC is also a data driven programming. Instead of relying on MVVM features, it writes an observer callback directly in the View to receive the resulting data and process UI logic.
 
-```
+```java
 public class NoteListFragment extends BaseFragment {
 
     @Override
