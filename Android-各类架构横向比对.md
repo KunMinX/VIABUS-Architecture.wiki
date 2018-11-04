@@ -20,7 +20,7 @@
 - 难以分工，难以将 View、Controller、Model 分给不同的人写。
 - 难以维护，没有中间件接口做缓冲，难以替换底层的实现。
 
-```
+```java
 public class NoteListFragment extends BaseFragment {
 
     ...
@@ -59,7 +59,7 @@ public class NoteListFragment extends BaseFragment {
 - MVP 架构的特点是 面向接口编程。在 View、Presenter、Model 之间分别用 中间件接口 做衔接，当有新的底层实现时，能够无缝替换。
 - 此外，MVP 的 View 和 Model 并不产生依赖，因此可以说是对 View 和 Model 做了代码解耦。
 
-```
+```java
 public class NoteListContract {
 
     interface INoteListView {
@@ -93,7 +93,7 @@ public class NoteListContract {
 
 但 MVP 架构有其局限性。按我的理解，MVP 设计的初衷是， **“让天下没有难替换的 View 和 Model”** 。该初衷背后所基于的假设是，“上层逻辑稳定，但底层实现更替频繁” 。在这个假设的引导下，使得三者中， **只有 Presenter 具备独立意志和决定权，掌管着 UI 逻辑和业务逻辑，而 View 和 Model 只是外接的工具**。
 
-```
+```java
 public class NoteListPresenter implements NoteListContract.INoteListPresenter {
 
     private NoteListContract.INoteListModel mDataManager;
@@ -140,7 +140,7 @@ Clean 架构的特点是 **单向依赖、数据驱动编程**。 `View -> ViewM
 
 View 对 ViewModel 的单向依赖，是通过 databinding 特性实现的。ViewModel 只负责代理数据请求，在 Usecase 处理完业务返回结果数据时，结果数据被赋值给可观察的 databinding 数据，而 View 则依据数据的变化而变化。
 
-```
+```java
 public class NoteListViewModel {
 
     private ObservableList<NoteBean> mListObservable = new ObservableArrayList<>();
@@ -176,7 +176,7 @@ public class NoteListViewModel {
 
 ![image](https://github.com/KunMinX/android-viabus-architecture/blob/master/images/too_much_usecase.png)
 
-```
+```java
 public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValues, RequestNotesUseCase.ResponseValue> {
 
     private DataManager mDataManager;
@@ -216,7 +216,7 @@ public class RequestNotesUseCase extends UseCase<RequestNotesUseCase.RequestValu
 ## AAC 架构的特点
 AAC 也是数据驱动编程。只不过它不依赖于 MVVM 特性，而是直接在 View 中写个观察者回调，以接收结果数据并处理 UI 逻辑。
 
-```
+```java
 public class NoteListFragment extends BaseFragment {
 
     @Override
