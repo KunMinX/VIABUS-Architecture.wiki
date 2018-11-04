@@ -1,12 +1,12 @@
 **0. Add the following dependencies in module build.gradle**.
-```
+```java
 implementation "com.kunminx.viabus:viabus-architecture:0.4.1"
 ```
 
 **1. Define the interface for sending requests**.
 
 The interface must be inherited from IRequest, such as:
-```
+```java
 public interface INoteRequest extends IRequest{
 
     void queryList();
@@ -20,7 +20,7 @@ public interface INoteRequest extends IRequest{
 **2. Bus is defined to support access to request interfaces**.
 
 Bus must be inherited from BaseBus, such as:
-```
+```java
 public class NoteBus extends BaseBus {
 
     public static INoteRequest note() {
@@ -37,7 +37,7 @@ public class NoteBus extends BaseBus {
 **3. Register UI as a response recipient**.
 
 In UI, data requests are sent through bus. And in onResult, the UI logic is processed according to the response code.
-```
+```java
 public class NoteListFragment extends Fragment implements IResponse {
 
     @Override
@@ -79,7 +79,7 @@ public class NoteListFragment extends Fragment implements IResponse {
 ```
 
 **4. In the module management class, business is registered as request handler**.
-```
+```java
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -95,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
 **5. Asynchronously process various requests in business**.
 
 The progress message can be sent during the period, and finally the result data can be returned. Business must be inherited from BaseBusiness.
-```
+```java
 public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest {
 
     @Override
