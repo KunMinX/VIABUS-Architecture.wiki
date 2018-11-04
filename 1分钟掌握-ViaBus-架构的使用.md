@@ -1,12 +1,12 @@
 **0. 在模块的 build.gradle 添加如下依赖**
-```
-implementation "com.kunminx.viabus:viabus-architecture:0.4.1"
+```java
+implementation "com.kunminx.viabus:viabus-core:0.4.4"
 ```
 
 **1. 定义接口，用于发送请求**。
 
 接口须继承于 IRequest，如：
-```
+```java
 public interface INoteRequest extends IRequest{
 
     void queryList();
@@ -20,7 +20,7 @@ public interface INoteRequest extends IRequest{
 **2. 定义 bus，用于支持请求接口的访问**。
 
 bus 须继承于BaseBus，如：
-```
+```java
 public class NoteBus extends BaseBus {
 
     public static INoteRequest note() {
@@ -37,7 +37,7 @@ public class NoteBus extends BaseBus {
 **3. 将 ui 注册成为响应接收者**。
 
 在 ui 中，通过 bus 发送数据请求。并在 onResult 中，依据响应码实现 ui 逻辑的处理。
-```
+```java
 public class NoteListFragment extends Fragment implements IResponse {
 
     @Override
@@ -79,7 +79,7 @@ public class NoteListFragment extends Fragment implements IResponse {
 ```
 
 **4. 在模块的管理类中，将 业务 注册成为请求处理者**。
-```
+```java
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -95,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
 **5. 在业务中异步处理各种请求**。
 
 期间可发送进度消息，最后可返回结果数据。业务须继承于 BaseBusiness。
-```
+```java
 public class NoteBusiness extends BaseBusiness<NoteBus> implements INoteRequest {
 
     @Override
